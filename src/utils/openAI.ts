@@ -28,7 +28,7 @@ export const startChatAndSendMessageStream = async(history: ChatMessage[], newMe
   })
 
   // Use sendMessageStream for streaming responses
-  const result = await chat.sendMessageStream(newMessage)
+  const result = await (async () => { let retries = 3; while(retries > 0) { try { return await chat.sendMessageStream(newMessage); } catch(e) { if(e.status === 429 const result = await chat.sendMessageStream(newMessage)const result = await chat.sendMessageStream(newMessage) retries > 1) { retries--; await new Promise(r => setTimeout(r, 2000)); continue; } throw e; } } })();
 
   const encodedStream = new ReadableStream({
     async start(controller) {
